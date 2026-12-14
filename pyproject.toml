@@ -1,0 +1,59 @@
+[project]
+name = "content-metadata"
+version = "0.1.0"
+description = "Generate structured metadata for audio/video content: local Whisper transcripts, PySceneDetect shots, and Gemini (via LiteLLM) topics, entities, chapters and scenes."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "av>=13",
+    "faster-whisper>=1.1",
+    "httpx>=0.27",
+    "litellm>=1.108",
+    "pillow>=10",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.4",
+    "rich>=13",
+    "scenedetect-headless>=0.6.5",
+    "typer>=0.12",
+    "yt-dlp[default]>=2025.11",
+]
+
+[project.scripts]
+cm = "content_metadata.cli:app"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.380",
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/content_metadata"]
+
+[tool.uv.workspace]
+members = ["projects/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ASYNC"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.pyright]
+include = ["src", "tests", "projects/*/src", "projects/*/tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

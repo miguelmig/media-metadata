@@ -1,0 +1,258 @@
+/*
+ * Learning tabs (concepts, insights). Kept apart from the core viewer styles; uses the same
+ * tokens. Tally red stays reserved for playback position, so nothing here uses it.
+ */
+
+/* insights */
+
+.insights {
+  display: grid;
+  gap: 18px;
+}
+
+.insight-group h3 {
+  padding: 0 8px 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.insight {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--radius);
+}
+
+.insight:hover {
+  background: var(--surface-2);
+}
+
+.insight__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.insight__statement {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.insight__detail {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.badge {
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 18px;
+  color: var(--surface);
+  background: var(--ink);
+  border-radius: 99px;
+}
+
+/* concepts */
+
+.concepts {
+  display: grid;
+  gap: 8px;
+}
+
+.level-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 8px 6px;
+}
+
+.level-filter button {
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink-2);
+}
+
+.level-filter button:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.level-filter button[aria-pressed="true"] {
+  color: var(--surface);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.level-filter button[aria-pressed="true"] .muted {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.level-filter button:disabled {
+  opacity: 0.45;
+}
+
+.concept-list {
+  display: grid;
+  gap: 2px;
+}
+
+.concept {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border-radius: var(--radius);
+  border-left: 2px solid transparent;
+}
+
+.concept[data-focused] {
+  background: var(--surface-2);
+  border-left-color: var(--ink);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.concept:focus {
+  outline: none;
+}
+
+.concept:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+.concept__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.concept__head:hover .concept__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.concept__name {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.concept[data-role="mentioned"] .concept__name {
+  font-weight: 550;
+  color: var(--ink-2);
+}
+
+.concept__time {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.concept__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.level__steps {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.level__steps span {
+  width: 4px;
+  border-radius: 1px;
+  background: var(--line);
+}
+
+.level__steps span:nth-child(1) {
+  height: 6px;
+}
+
+.level__steps span:nth-child(2) {
+  height: 9px;
+}
+
+.level__steps span:nth-child(3) {
+  height: 12px;
+}
+
+.level__steps span[data-on] {
+  background: var(--ink-2);
+}
+
+.concept__definition {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.concept__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.concept__links-label {
+  margin-right: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.chip {
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 20px;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+
+button.chip:hover {
+  border-color: var(--ink-3);
+}
+
+.chip--assumed {
+  color: var(--ink-3);
+  background: none;
+  border-style: dashed;
+}
+
+/* tab bar: learning tabs sit after a divider */
+
+.tabs__divider {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: 18px;
+  margin: 0 6px;
+  background: var(--line);
+}

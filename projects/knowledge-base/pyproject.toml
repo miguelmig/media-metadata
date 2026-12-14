@@ -1,0 +1,29 @@
+[project]
+name = "knowledge-base"
+version = "0.1.0"
+description = "Turn content-metadata output into Markdown notes for a Second Brain: sources, concepts and leveled learning paths."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "content-metadata",
+    "httpx>=0.27",
+    "pyyaml>=6",
+    "rich>=13",
+    "typer>=0.12",
+]
+
+[project.scripts]
+kb = "knowledge_base.cli:app"
+
+[tool.uv.sources]
+content-metadata = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knowledge_base"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
